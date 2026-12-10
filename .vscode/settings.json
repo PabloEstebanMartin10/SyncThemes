@@ -1,9 +1,12 @@
 {
   "editor.formatOnSave": true,
-  "editor.codeActionsOnSave": {"source.organizeImports.ruff": "explicit"},
+  "editor.codeActionsOnSave": { "source.organizeImports.ruff": "explicit" },
   "[python]": {
-  "editor.defaultFormatter": "charliermarsh.ruff"
+    "editor.defaultFormatter": "charliermarsh.ruff"
   },
-  "[typescript][typescriptreact][json][jsonc][css][markdown]": {"editor.defaultFormatter":"esbenp.prettier-vscode"},
-  "editor.linkedEditing": true
+  "[typescript][typescriptreact][json][jsonc][css][markdown]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  },
+  "editor.linkedEditing": true,
+  "python.analysis.typeCheckingMode": "standard"
 }
