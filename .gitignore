@@ -1,0 +1,26 @@
+#Python
+.venv/
+__pycache__/
+*.pyc
+.ruff_cache/
+.pytest_cache/
+.mypy_cache/
+
+#Frontend
+node_modules/
+dist/
+
+#Frontend compilado que sirvel el backend
+backend/src/syncthemes/static/
+
+# Base de datos local
+*.db
+*.sqlite*
+
+# Secretos
+.env
+.env.*
+!.env.example
+
+#Basura del sistema
+Thumbs.db.Ds_Store
