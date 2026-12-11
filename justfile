@@ -1,11 +1,23 @@
 set windows-powershell
+
+#sincroniza front y back
 instalar:
   uv --directory backend sync
+  npm --prefix frontend install
 
+#da formato al back
 formatear:
   uv --directory backend run ruff format
   uv --directory backend run ruff check --fix
 
+#levanta el back
 levantar:
   uv --directory backend run uvicorn syncthemes.api.main:app --reload --host 127.0.0.1 --port 8000
 
+#levanta el front
+levantar-web:
+  npm --prefix frontend run dev
+
+#frevisa errores front ESLint
+revisar-web:
+  npm --prefix frontend run lint
