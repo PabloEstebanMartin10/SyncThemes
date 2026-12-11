@@ -1,3 +1,4 @@
+set windows-powershell
 instalar:
   uv --directory backend sync
 
