@@ -22,4 +22,6 @@ levantar-web:
 revisar-web:
   npm --prefix frontend run lint
 
-#
+#realiza las pruebas
+probar:
+  uv --directory backend run pytest
