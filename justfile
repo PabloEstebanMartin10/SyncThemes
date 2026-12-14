@@ -18,6 +18,8 @@ levantar:
 levantar-web:
   npm --prefix frontend run dev
 
-#frevisa errores front ESLint
+#revisa errores front ESLint
 revisar-web:
   npm --prefix frontend run lint
+
+#
