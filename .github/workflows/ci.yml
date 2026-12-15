@@ -10,13 +10,22 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest,windows-latest]
+        os: [ubuntu-latest, windows-latest]
 
     steps:
       - uses: actions/checkout@v7
       - uses: astral-sh/setup-uv@v10.4.2
+
       - name: Instalar dependencias del backend
         run: uv sync --frozen
+        working-directory: backend
+
+      - name: check-back
+        run: uv run ruff check
+        working-directory: backend
+
+      - name: estilo-back
+        run: uv run ruff format --check
         working-directory: backend
 
       - name: Probar el backend
@@ -30,6 +39,14 @@ jobs:
 
       - name: Instalar dependencias del frontend
         run: npm ci
+        working-directory: frontend
+
+      - name: lint-front
+        run: npm run lint
+        working-directory: frontend
+
+      - name: checktypes-front
+        run: npm run build
         working-directory: frontend
 
       - name: Probar el frontend
