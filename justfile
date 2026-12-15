@@ -25,3 +25,7 @@ revisar-web:
 #ejecuta pytest
 probar:
   uv --directory backend run pytest
+
+#ejecuta test frontend
+probar-web:
+  npm --prefix frontend run test
