@@ -56,7 +56,8 @@ def run_migrations_online() -> None:
     and associate a connection with the context.
 
     """
-    connectable = construir_motor()
+    ruta_bd = config.attributes.get("ruta_bd")
+    connectable = construir_motor(ruta_bd)
 
     with connectable.connect() as connection:
         context.configure(connection=connection, target_metadata=target_metadata)
