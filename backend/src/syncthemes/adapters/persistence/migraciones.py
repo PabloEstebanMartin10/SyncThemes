@@ -48,16 +48,20 @@ def copiar_migraciones_pendientes(ruta_bd: Path, carpeta_copias: Path) -> Path |
         return None
     return crear_copia(ruta_bd, carpeta_copias)
 
+
 def migrar_base_real():
     ruta_archivo = paths.carpeta_datos() / "syncthemes.db"
     carpeta_copias = paths.carpeta_datos() / "backups"
 
-    migrar(ruta_archivo,carpeta_copias)
+    migrar(ruta_archivo, carpeta_copias)
 
 
 if __name__ == "__main__":
     try:
         migrar_base_real()
     except Exception:
-        print(f"La migracion no se ha hecho, las copias deberían estar en: {paths.carpeta_datos()/"backups"}", file= sys.stderr)
+        print(
+            f"La migracion no se ha hecho, las copias deberían estar en: {paths.carpeta_datos() / 'backups'}",
+            file=sys.stderr,
+        )
         raise
