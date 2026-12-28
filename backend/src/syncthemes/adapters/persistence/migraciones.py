@@ -1,9 +1,9 @@
 from pathlib import Path
 
+from alembic import command
 from alembic.config import Config
 from alembic.runtime.migration import MigrationContext
 from alembic.script import ScriptDirectory
-from alembic import command
 
 from syncthemes.adapters.persistence.backup import crear_copia
 from syncthemes.adapters.persistence.engine import construir_motor
