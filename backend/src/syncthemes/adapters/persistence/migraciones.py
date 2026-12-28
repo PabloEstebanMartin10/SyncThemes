@@ -3,6 +3,7 @@ from pathlib import Path
 from alembic.config import Config
 from alembic.runtime.migration import MigrationContext
 from alembic.script import ScriptDirectory
+from alembic import command
 
 from syncthemes.adapters.persistence.backup import crear_copia
 from syncthemes.adapters.persistence.engine import construir_motor
@@ -10,9 +11,22 @@ from syncthemes.adapters.persistence.engine import construir_motor
 RAIZ_BACKEND = Path(__file__).resolve().parents[4]
 
 
-def obtener_head() -> str | None:
+def migrar(ruta_bd: Path, carpeta_copias: Path) -> Path | None:
+    mig = copiar_migraciones_pendientes(ruta_bd, carpeta_copias)
+    config = construir_config()
+    config.attributes["ruta_bd"] = ruta_bd
+    command.upgrade(config, "head")
+    return mig
+
+
+def construir_config() -> Config:
     config = Config(str(RAIZ_BACKEND / "alembic.ini"))
     config.set_main_option("script_location", (RAIZ_BACKEND / "migrations").as_posix())
+    return config
+
+
+def obtener_head() -> str | None:
+    config = construir_config()
     return ScriptDirectory.from_config(config).get_current_head()
 
 
