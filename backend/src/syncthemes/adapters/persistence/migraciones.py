@@ -1,3 +1,4 @@
+import sys
 from pathlib import Path
 
 from alembic import command
@@ -7,6 +8,7 @@ from alembic.script import ScriptDirectory
 
 from syncthemes.adapters.persistence.backup import crear_copia
 from syncthemes.adapters.persistence.engine import construir_motor
+from syncthemes.adapters.platform import paths
 
 RAIZ_BACKEND = Path(__file__).resolve().parents[4]
 
@@ -45,3 +47,17 @@ def copiar_migraciones_pendientes(ruta_bd: Path, carpeta_copias: Path) -> Path |
     if actual == head:
         return None
     return crear_copia(ruta_bd, carpeta_copias)
+
+def migrar_base_real():
+    ruta_archivo = paths.carpeta_datos() / "syncthemes.db"
+    carpeta_copias = paths.carpeta_datos() / "backups"
+
+    migrar(ruta_archivo,carpeta_copias)
+
+
+if __name__ == "__main__":
+    try:
+        migrar_base_real()
+    except Exception:
+        print(f"La migracion no se ha hecho, las copias deberían estar en: {paths.carpeta_datos()/"backups"}", file= sys.stderr)
+        raise

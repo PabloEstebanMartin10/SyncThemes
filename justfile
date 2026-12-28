@@ -29,3 +29,7 @@ probar:
 #ejecuta test frontend
 probar-web:
   npm --prefix frontend run test
+
+#migra la base de datos
+migrar:
+  uv --directory backend run python -m syncthemes.adapters.persistence.migraciones
